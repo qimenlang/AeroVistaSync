@@ -243,7 +243,7 @@ namespace aerovista::sync
         _threadsRunning = true;
         _acceptThread = std::thread(&HostSync::acceptLoop, this);
         _udpThread = std::thread(&HostSync::udpLoop, this);
-        std::this_thread::sleep_for(std::chrono::milliseconds(50));
+        // listen/bind 已完成，内核会排队后续的 TCP/UDP。不必再空等线程进入 accept。
         return true;
     }
 

@@ -219,10 +219,11 @@ namespace aerovista::sync
             std::uint64_t receivedAtUs = 0;
         };
 
-        static constexpr int tcpConnectTimeoutMs = 200;
-        static constexpr int handshakeTimeoutMs = 1000;
-        static constexpr int tcpRetryAttempts = 16;
-        static constexpr int handshakeRetryAttempts = 8;
+        static constexpr int tcpConnectTimeoutMs = 50;
+        static constexpr int handshakeTimeoutMs = 200;
+        static constexpr int tcpRetryAttempts = 4;
+        static constexpr int handshakeRetryAttempts = 2;
+        static constexpr int retryPauseMs = 5;
         static constexpr int commandRecvTimeoutMs = 100;
 
         void drainUdp();

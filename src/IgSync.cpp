@@ -490,7 +490,7 @@ namespace aerovista::sync
 
             if (!_tcp.connect(igConfig.hostAddr, igConfig.hostTcpPort, tcpConnectTimeoutMs))
             {
-                std::this_thread::sleep_for(std::chrono::milliseconds(25));
+                std::this_thread::sleep_for(std::chrono::milliseconds(retryPauseMs));
                 continue;
             }
 
@@ -508,7 +508,7 @@ namespace aerovista::sync
             _tcp.close();
             if (++handshakeFails >= handshakeRetryAttempts)
                 break;
-            std::this_thread::sleep_for(std::chrono::milliseconds(25));
+            std::this_thread::sleep_for(std::chrono::milliseconds(retryPauseMs));
         }
 
         _tcp.close();
